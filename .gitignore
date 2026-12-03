@@ -1,5 +1,6 @@
 config/
 logs/
 
+
 .venv_dbt/
 .env
