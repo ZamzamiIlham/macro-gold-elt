@@ -1,6 +1,5 @@
 SELECT 
     regime_id,
     regime_label,
-    risk_level,
-    action_recommendation
+    rupiah_impact
 FROM {{ ref('mapping_regime') }}

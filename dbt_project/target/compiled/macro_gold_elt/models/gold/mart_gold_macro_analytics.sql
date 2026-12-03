@@ -78,7 +78,7 @@ SELECT
         CASE 
         WHEN pct_above_ma180 > 0 AND jisdor_pct_change > 0.15 THEN 'SAFE_HAVEN_RALLY'
         WHEN pct_above_ma180 > 0  AND ABS(jisdor_pct_change) <= 0.15 THEN 'GLOBAL_BULL_STABLE_FX'
-        WHEN pct_above_ma180 <= 0  AND ABS(jisdor_pct_change) > 0.15 THEN 'FX_DRIVEN_INFLATION'
+        WHEN pct_above_ma180 <= 0  AND jisdor_pct_change > 0.15 THEN 'FX_DRIVEN_INFLATION'
         WHEN pct_above_ma180 < 0 AND dxy_pct_change > 0.15 THEN 'DXY_PRESSURE_BEARISH'
         ELSE 'NEUTRAL_CONSOLIDATION'
     END AS regime_id,

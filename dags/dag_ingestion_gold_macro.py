@@ -1,6 +1,7 @@
 from datetime import datetime, timedelta
 from airflow import DAG
 from airflow.operators.python import PythonOperator
+from airflow.operators.trigger_dagrun import TriggerDagRunOperator
 from scripts.extract_bronze import(
     check_seaweed_conn,
     fetch_and_upload_yahoo,
@@ -48,4 +49,10 @@ with DAG(
         python_callable=load_bronze_to_postgres
     )
 
-    task_check_s3 >> [task_ingestiion_yahoo, task_ingestiion_jisdor] >> task_load_postgres
+    trigger_dbt_transform = TriggerDagRunOperator(
+        task_id = "trigger_dbt_transform",
+        trigger_dag_id = "dbt_transform",
+        wait_for_completion =True,
+    )
+
+    task_check_s3 >> [task_ingestiion_yahoo, task_ingestiion_jisdor] >> task_load_postgres >> trigger_dbt_transform

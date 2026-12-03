@@ -6,7 +6,6 @@
     SELECT 
     regime_id,
     regime_label,
-    risk_level,
-    action_recommendation
+    rupiah_impact
 FROM "macro_dw"."analytics_gold"."mapping_regime"
   );
