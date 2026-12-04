@@ -34,13 +34,9 @@ SELECT
     EXTRACT(QUARTER FROM d.date_id)::INT AS quarter,
     EXTRACT(MONTH FROM d.date_id)::INT AS month,
     TRIM(TO_CHAR(d.date_id, 'Day'))::VARCHAR(10) AS day_name,
-    (EXTRACT(ISODOW FROM d.date_id) IN (6, 7))::BOOLEAN AS is_weekend,
-    (
-        EXTRACT(ISODOW FROM d.date_id) NOT IN (6, 7)
-        AND j.trade_date IS NULL
-    )::BOOLEAN AS is_bi_holiday
+    (EXTRACT(ISODOW FROM d.date_id) IN (6, 7))::BOOLEAN AS is_weekend
 FROM date_spine d
 LEFT JOIN jisdor_active_dates j
     ON d.date_id = j.trade_date
-ORDER BY d.date_id
+ORDER BY d.date_id DESC
   );

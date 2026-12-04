@@ -82,14 +82,14 @@ SELECT
         WHEN pct_above_ma180 < 0 AND dxy_pct_change > 0.15 THEN 'DXY_PRESSURE_BEARISH'
         ELSE 'NEUTRAL_CONSOLIDATION'
     END AS regime_id,
-    gold_global_usd_oz,
-    dxy_index_close,
-    jisdor_usd_idr,
-    gold_local_idr_gram,
-    jisdor_pct_change,
-    gold_usd_pct_change,
-    dxy_pct_change,
-    pct_above_ma180,
-    rolling_30d_corr
+    gold_global_usd_oz::DECIMAL(10, 2),
+    dxy_index_close::DECIMAL(6, 2),
+    jisdor_usd_idr::DECIMAL(10, 2),
+    gold_local_idr_gram::DECIMAL(12, 2),
+    jisdor_pct_change::DECIMAL(6, 4),
+    gold_usd_pct_change::DECIMAL(6, 4),
+    dxy_pct_change::DECIMAL(6, 4),
+    pct_above_ma180::DECIMAL(6, 4),
+    rolling_30d_corr::DECIMAL(6, 4)
 FROM summary
 ORDER BY date_id DESC

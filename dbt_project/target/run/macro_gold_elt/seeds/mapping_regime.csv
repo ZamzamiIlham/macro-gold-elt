@@ -1,9 +1,7 @@
 
     
     
-    
-    create table "macro_dw"."analytics_gold"."mapping_regime" ("regime_id" text,"regime_label" text,"rupiah_impact" text)
-  ;
+    truncate table "macro_dw"."analytics_gold"."mapping_regime";
     -- dbt seed --
     
           insert into "macro_dw"."analytics_gold"."mapping_regime" ("regime_id", "regime_label", "rupiah_impact") values
