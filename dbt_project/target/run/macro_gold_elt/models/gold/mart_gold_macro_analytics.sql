@@ -77,14 +77,23 @@ summary AS(
         ) AS rolling_30d_corr
     FROM analisis_market
     WHERE gold_global_usd_oz IS NOT NULL AND dxy_index_close IS NOT NULL
+),
+base_matrics AS(
+    SELECT
+        *,
+        (jisdor_pct_change - AVG(jisdor_pct_change) OVER(ORDER BY date_id ROWS BETWEEN 29 PRECEDING AND CURRENT ROW))
+        / NULLIF(STDDEV_SAMP(jisdor_pct_change) OVER(ORDER BY date_id ROWS BETWEEN 29 PRECEDING AND CURRENT ROW), 0) as jisdor_z_score,
+        (dxy_pct_change - AVG(dxy_pct_change) OVER(ORDER BY date_id ROWS BETWEEN 29 PRECEDING AND CURRENT ROW))
+        / NULLIF(STDDEV_SAMP(dxy_pct_change) OVER(ORDER BY date_id ROWS BETWEEN 29 PRECEDING AND CURRENT ROW), 0) as dxy_z_score
+    FROM summary
 )
 SELECT
     date_id,
         CASE 
-        WHEN pct_above_ma180 > 0 AND jisdor_pct_change > 0.15 THEN 'SAFE_HAVEN_RALLY'
-        WHEN pct_above_ma180 > 0  AND ABS(jisdor_pct_change) <= 0.15 THEN 'GLOBAL_BULL_STABLE_FX'
-        WHEN pct_above_ma180 <= 0  AND jisdor_pct_change > 0.15 THEN 'FX_DRIVEN_INFLATION'
-        WHEN pct_above_ma180 < 0 AND dxy_pct_change > 0.15 THEN 'DXY_PRESSURE_BEARISH'
+        WHEN pct_above_ma180 > 0 AND jisdor_z_score > 1.0 THEN 'SAFE_HAVEN_RALLY'
+        WHEN pct_above_ma180 > 0  AND ABS(jisdor_z_score) <= 1.0 THEN 'GLOBAL_BULL_STABLE_FX'
+        WHEN pct_above_ma180 <= 0  AND jisdor_z_score > 1.0 THEN 'FX_DRIVEN_INFLATION'
+        WHEN pct_above_ma180 < 0 AND dxy_z_score > 1.0 THEN 'DXY_PRESSURE_BEARISH'
         ELSE 'NEUTRAL_CONSOLIDATION'
     END AS regime_id,
     gold_global_usd_oz::DECIMAL(10, 2),
@@ -96,6 +105,6 @@ SELECT
     dxy_pct_change::DECIMAL(6, 4),
     pct_above_ma180::DECIMAL(6, 4),
     rolling_30d_corr::DECIMAL(6, 4)
-FROM summary
+FROM base_matrics 
 ORDER BY date_id DESC
   );
