@@ -46,7 +46,8 @@ with DAG(
 
     task_load_postgres = PythonOperator(
         task_id='load_bronze_to_stg_postgres',
-        python_callable=load_bronze_to_postgres
+        python_callable=load_bronze_to_postgres,
+        trigger_rule="all_done"
     )
 
     trigger_dbt_transform = TriggerDagRunOperator(

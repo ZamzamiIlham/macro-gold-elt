@@ -202,7 +202,7 @@ def load_bronze_to_postgres(**context):
         log.info("All bonze data sucssesfully load to Postgress on schema raw")
     except Exception as e:
         conn.rollback()
-        log.error(f"Failed to load to pOstgress: {e}")
+        log.error(f"Failed to load to postgress: {e}")
         raise
     finally:
         conn.close()
